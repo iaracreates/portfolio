@@ -15,7 +15,7 @@
 :root{
   --wall:#0B0C10; --surface:#14161D; --frame:#FFFFFF; --mat:#F4F4F1; --ink:#F8FAFC; --muted:#A4A9BA; --on-frame:#4B5060; --rule:#2A2A37; --red:#D7263D; --red-text:#F0566A; --shadow:rgba(0,0,0,.55);
   --paper:var(--surface);
-  --script:"Sacramento","Brush Script MT",cursive;
+  --script:"Montserrat","Helvetica Neue",Arial,sans-serif; /* was Sacramento: replaced by the design system heading face for legibility */
   --sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
   --text:"Open Sans","Segoe UI",Arial,sans-serif;
   --max:1240px;
@@ -657,6 +657,11 @@ body[data-side="handmade"] .sub-brand{display:flex}
 .zl-h1{margin:2px 0 0;line-height:0}
 .zl-h1 .zl{height:clamp(92px,11vw,148px)}
 .hm-sub{margin:0;font-size:clamp(34px,4vw,50px);line-height:1.05;color:var(--ink)}
+/* Display voice (formerly Sacramento script): Montserrat, scaled so headings keep their place in the layout */
+.script,.label .name,.pull,.poem,.thread h3,.vthread h3,body[data-side] .tagline,
+body[data-side="handmade"] h1.script,body[data-side="handmade"] h2.script,.zone-hand .script,body[data-side] main .zone-hand .script,.zone-hand .thread h3{
+  font-family:var(--script);font-weight:500;letter-spacing:-.015em;font-size-adjust:.36;line-height:.84;text-wrap:balance}
+.poem{font-weight:400;letter-spacing:0;line-height:1.25;font-size-adjust:.42}
 /* temporary event banner: The Maker Market's own badge, styles copied verbatim from
    themakermarket.nl/assets/kerst-2026/badge/badge.css (their two fonts load through a Google Fonts link in the head) */
 a.tmm-kerst{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:24px;row-gap:0;box-sizing:border-box;margin-top:64px;padding:22px 28px 22px 30%;min-height:156px;background:#141744;color:#FAF5EE;border:2px solid #1A1410;border-radius:20px;text-decoration:none;font-family:'Onest',system-ui,sans-serif;line-height:1.4;transition:transform .2s;}
