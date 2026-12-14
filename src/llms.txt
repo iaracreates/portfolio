@@ -1,6 +1,6 @@
 # iaracreates
 
-> The website of Iara Lucena: a content designer and UX writer in the Netherlands, and maker of one-of-a-kind handmade bags in Blaricum. Available in English, Brazilian Portuguese (/pt-br/) and Dutch (/nl/).
+> The website of Iara Lucena: a content designer and UX writer in the Netherlands, and maker of one-of-a-kind handmade bags. Available in English, Brazilian Portuguese (/pt-br/) and Dutch (/nl/).
 
 ## About Iara Lucena
 
@@ -27,7 +27,7 @@
 ## Handmade
 
 - The handmade side is For the Love of Zelda, a collection by iaracreates, named after Iara's grandmother, Zélia.
-- [Handmade overview](https://iaracreates.com/handmade/): one-of-a-kind bags and accessories, sewn and crocheted by hand in Blaricum from bold fabrics, new and thrifted
+- [Handmade overview](https://iaracreates.com/handmade/): one-of-a-kind bags and accessories, sewn and crocheted by hand from bold fabrics, new and thrifted
 - [Bags](https://iaracreates.com/handmade/bags/) · [Crochet](https://iaracreates.com/handmade/crochet/) · [All pieces](https://iaracreates.com/handmade/all-pieces/)
 - Nothing is sold online. To ask about a piece, a custom bag, a market or a collaboration, email iaracreates.info@gmail.com.
 

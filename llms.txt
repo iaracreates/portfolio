@@ -1,6 +1,6 @@
 # iaracreates
 
-> The website of Iara Lucena: a content designer and UX writer in the Netherlands, and maker of one-of-a-kind handmade bags in Blaricum. Available in English, Brazilian Portuguese (/pt-br/) and Dutch (/nl/).
+> The website of Iara Lucena: a content designer and UX writer in the Netherlands, and maker of one-of-a-kind handmade bags. Available in English, Brazilian Portuguese (/pt-br/) and Dutch (/nl/).
 
 ## About Iara Lucena
 
