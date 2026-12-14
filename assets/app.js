@@ -288,7 +288,7 @@ function pickCard(p,i){
 }
 function collage(list,cls){
   return '<div class="collage'+(cls?' '+cls:'')+'">'+list.filter(Boolean).map(function(im,i){
-    return '<figure class="cframe c'+i+'"><svg class="hook" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M50 3 C 44 12, 26 24, 14 34 M50 3 C 57 13, 74 23, 86 34" vector-effect="non-scaling-stroke"/></svg><span class="nail" aria-hidden="true"></span>'+
+    return '<figure class="cframe c'+i+(im.arch?' is-arch':' is-shot')+'"><svg class="hook" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M50 3 C 44 12, 26 24, 14 34 M50 3 C 57 13, 74 23, 86 34" vector-effect="non-scaling-stroke"/></svg><span class="nail" aria-hidden="true"></span>'+
       '<img class="'+(im.arch?'arch':(im.blend?'blend':''))+'" src="'+im.src+'" alt="'+esc(im.alt||"")+'"></figure>'}).join("")+'</div>';
 }
 function A(id){var p=byId[id],im=p&&archOf(p);return im?{src:im.src,arch:true,alt:L(p,"name")}:null}
@@ -594,7 +594,7 @@ function pageHome(){
    '<div class="hero-copy stack"><p class="eyebrow">'+t("home.eyebrow2")+'</p><h1 class="script">'+t("home.h1")+'</h1><p class="tagline">'+t("home.tag")+'</p>'+
    '<p class="lede">'+t("home.p1")+'</p><p class="lede muted">'+t("home.p2")+'</p>'+
    '<div class="actions"><a class="btn solid" href="#design">'+t("btn.design")+'</a><a class="btn" href="#handmade">'+t("btn.handmade")+'</a></div></div>'+
-   collage([{src:"images/pf/work-wallet.webp",alt:proj("wallet").alt},{src:"images/pf/work-buddy.webp",alt:proj("buddy").alt},A("pastel-striped-tote")],"hero-col work-col")+
+   collage([{src:"images/pf/work-wallet.webp",alt:proj("wallet").alt},A("pastel-striped-tote"),{src:"images/pf/work-buddy.webp",alt:proj("buddy").alt}],"hero-col work-col")+
    '</div></section>'+eventBand()+
    '<section class="sec paper band"><div class="inner stack" style="gap:28px"><div class="sec-head" style="margin:0"><div class="stack" style="gap:14px"><h2 class="h-section">'+t("home.zelda")+'</h2><p class="pull">'+t("home.thread")+'</p></div><p class="lede muted">'+t("home.zeldaLede")+'</p></div><div><a class="btn" href="#about">'+t("btn.readStory")+'</a></div></div></section>'+
    '<section class="sec band zone-design"><div class="inner"><div class="sec-head"><div class="stack" style="gap:14px"><h2 class="h-section">'+t("nav.design")+'</h2><p class="lede muted">'+t("home.designL")+'</p></div><a class="link" href="#design">'+t("btn.allProjects")+'</a></div>'+pgrid(["buddy","wallet","cancel","l10n"])+'</div></section>'+

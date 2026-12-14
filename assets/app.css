@@ -389,8 +389,8 @@ button.card{background:none;border:0;padding:0;margin:0;font:inherit;color:inher
 /* home: three handmade tiles at their natural shape; on phones all three sit in one row */
 @media (max-width:720px){.tiles.home-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tiles.home-tiles .tile:last-child{grid-column:auto}.tiles.home-tiles .tile .pic,.tiles.home-tiles .tile:last-child .pic{aspect-ratio:4/5;padding:8px}.tiles.home-tiles .tile .t{flex-direction:column;gap:2px}.tiles.home-tiles .tile .t b{font-size:12px;letter-spacing:.14em}.tiles.home-tiles .tile .t span{font-size:10px}}
 /* hero: the two work screenshots get frames shaped like the screenshots, so nothing is cropped */
-.work-col .c0,.work-col .c1{aspect-ratio:auto}
-.work-col .c0 img,.work-col .c1 img{height:auto;display:block}
+.work-col .is-shot{aspect-ratio:auto}
+.work-col .is-shot img{height:auto;display:block}
 
 /* pairs of links between the two sides */
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -571,10 +571,10 @@ body[data-side="handmade"] .label,.zone-hand .label{border-top-color:var(--ink)}
 .cframe .hook{stroke:var(--carmine)}
 .nail{background:var(--carmine)}
 /* home hero: work screenshots as clean cards, the bag hangs on the red thread */
-.work-col .c0 .hook,.work-col .c1 .hook,.work-col .c0 .nail,.work-col .c1 .nail{display:none}
-.work-col .c0,.work-col .c1{border-radius:12px;padding:8px}
-.work-col .c2{--red:var(--carmine)}
-.work-col .c2 .nail{background:var(--carmine)}
+.work-col .is-shot .hook,.work-col .is-shot .nail{display:none}
+.work-col .is-shot{border-radius:12px;padding:8px}
+.work-col .is-arch{--red:var(--carmine)}
+.work-col .is-arch .nail{background:var(--carmine)}
 /* shared pages speak in the clean heading voice; handmade zones keep Sacramento */
 body[data-side="shared"] main .script:not(.pull){font-family:var(--sans);font-weight:600;letter-spacing:-.01em;line-height:1.15}
 body[data-side] main .zone-hand .script{font-family:var(--script);font-weight:400;letter-spacing:0;line-height:1.05}

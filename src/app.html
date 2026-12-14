@@ -404,8 +404,8 @@ button.card{background:none;border:0;padding:0;margin:0;font:inherit;color:inher
 /* home: three handmade tiles at their natural shape; on phones all three sit in one row */
 @media (max-width:720px){.tiles.home-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tiles.home-tiles .tile:last-child{grid-column:auto}.tiles.home-tiles .tile .pic,.tiles.home-tiles .tile:last-child .pic{aspect-ratio:4/5;padding:8px}.tiles.home-tiles .tile .t{flex-direction:column;gap:2px}.tiles.home-tiles .tile .t b{font-size:12px;letter-spacing:.14em}.tiles.home-tiles .tile .t span{font-size:10px}}
 /* hero: the two work screenshots get frames shaped like the screenshots, so nothing is cropped */
-.work-col .c0,.work-col .c1{aspect-ratio:auto}
-.work-col .c0 img,.work-col .c1 img{height:auto;display:block}
+.work-col .is-shot{aspect-ratio:auto}
+.work-col .is-shot img{height:auto;display:block}
 
 /* pairs of links between the two sides */
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -586,10 +586,10 @@ body[data-side="handmade"] .label,.zone-hand .label{border-top-color:var(--ink)}
 .cframe .hook{stroke:var(--carmine)}
 .nail{background:var(--carmine)}
 /* home hero: work screenshots as clean cards, the bag hangs on the red thread */
-.work-col .c0 .hook,.work-col .c1 .hook,.work-col .c0 .nail,.work-col .c1 .nail{display:none}
-.work-col .c0,.work-col .c1{border-radius:12px;padding:8px}
-.work-col .c2{--red:var(--carmine)}
-.work-col .c2 .nail{background:var(--carmine)}
+.work-col .is-shot .hook,.work-col .is-shot .nail{display:none}
+.work-col .is-shot{border-radius:12px;padding:8px}
+.work-col .is-arch{--red:var(--carmine)}
+.work-col .is-arch .nail{background:var(--carmine)}
 /* shared pages speak in the clean heading voice; handmade zones keep Sacramento */
 body[data-side="shared"] main .script:not(.pull){font-family:var(--sans);font-weight:600;letter-spacing:-.01em;line-height:1.15}
 body[data-side] main .zone-hand .script{font-family:var(--script);font-weight:400;letter-spacing:0;line-height:1.05}
@@ -1106,7 +1106,7 @@ function pickCard(p,i){
 }
 function collage(list,cls){
   return '<div class="collage'+(cls?' '+cls:'')+'">'+list.filter(Boolean).map(function(im,i){
-    return '<figure class="cframe c'+i+'"><svg class="hook" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M50 3 C 44 12, 26 24, 14 34 M50 3 C 57 13, 74 23, 86 34" vector-effect="non-scaling-stroke"/></svg><span class="nail" aria-hidden="true"></span>'+
+    return '<figure class="cframe c'+i+(im.arch?' is-arch':' is-shot')+'"><svg class="hook" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M50 3 C 44 12, 26 24, 14 34 M50 3 C 57 13, 74 23, 86 34" vector-effect="non-scaling-stroke"/></svg><span class="nail" aria-hidden="true"></span>'+
       '<img class="'+(im.arch?'arch':(im.blend?'blend':''))+'" src="'+im.src+'" alt="'+esc(im.alt||"")+'"></figure>'}).join("")+'</div>';
 }
 function A(id){var p=byId[id],im=p&&archOf(p);return im?{src:im.src,arch:true,alt:L(p,"name")}:null}
@@ -1412,7 +1412,7 @@ function pageHome(){
    '<div class="hero-copy stack"><p class="eyebrow">'+t("home.eyebrow2")+'</p><h1 class="script">'+t("home.h1")+'</h1><p class="tagline">'+t("home.tag")+'</p>'+
    '<p class="lede">'+t("home.p1")+'</p><p class="lede muted">'+t("home.p2")+'</p>'+
    '<div class="actions"><a class="btn solid" href="#design">'+t("btn.design")+'</a><a class="btn" href="#handmade">'+t("btn.handmade")+'</a></div></div>'+
-   collage([{src:"images/pf/work-wallet.webp",alt:proj("wallet").alt},{src:"images/pf/work-buddy.webp",alt:proj("buddy").alt},A("pastel-striped-tote")],"hero-col work-col")+
+   collage([{src:"images/pf/work-wallet.webp",alt:proj("wallet").alt},A("pastel-striped-tote"),{src:"images/pf/work-buddy.webp",alt:proj("buddy").alt}],"hero-col work-col")+
    '</div></section>'+eventBand()+
    '<section class="sec paper band"><div class="inner stack" style="gap:28px"><div class="sec-head" style="margin:0"><div class="stack" style="gap:14px"><h2 class="h-section">'+t("home.zelda")+'</h2><p class="pull">'+t("home.thread")+'</p></div><p class="lede muted">'+t("home.zeldaLede")+'</p></div><div><a class="btn" href="#about">'+t("btn.readStory")+'</a></div></div></section>'+
    '<section class="sec band zone-design"><div class="inner"><div class="sec-head"><div class="stack" style="gap:14px"><h2 class="h-section">'+t("nav.design")+'</h2><p class="lede muted">'+t("home.designL")+'</p></div><a class="link" href="#design">'+t("btn.allProjects")+'</a></div>'+pgrid(["buddy","wallet","cancel","l10n"])+'</div></section>'+
