@@ -26,10 +26,10 @@ SITE_URL = "https://iaracreates.com"   # the site's public address (no trailing 
 # Until the January 2027 switch-over the shop still lives at its own address. True keeps the Handmade pages
 # out of search engines ("noindex") and out of the sitemap, so the same bags don't compete in two places.
 # Set to False on switch-over day and run the build again.
-HIDE_HANDMADE_FROM_SEARCH = True
+HIDE_HANDMADE_FROM_SEARCH = False
 # Address of the Handmade section. Until the official switch to iaracreates it lives under the collection name,
 # e.g. /fortheloveofzelda/bags/. In January 2027 change this to "handmade" and swap the redirects in write_extras().
-HANDMADE_SLUG = "fortheloveofzelda"
+HANDMADE_SLUG = "handmade"
 # -----------------------------------------------------------------------------
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -200,7 +200,9 @@ def write_extras(pages):
         "/projects/ai-buddy/ /content-design/projects/content-design-ai-buddy/ 301\n"
         "/pt-br/projects/ai-buddy/ /pt-br/content-design/projects/content-design-ai-buddy/ 301\n"
         "/nl/projects/ai-buddy/ /nl/content-design/projects/content-design-ai-buddy/ 301\n" +
-        ("" if HANDMADE_SLUG == "handmade" else
+        ("# For the Love of Zelda became the Handmade section (December 2026): old addresses move for good\n" +
+         "".join("{p}fortheloveofzelda {p}handmade/ 301\n{p}fortheloveofzelda/ {p}handmade/ 301\n{p}fortheloveofzelda/* {p}handmade/:splat 301\n".format(p=pre)
+                 for pre in ("/", "/pt-br/", "/nl/")) if HANDMADE_SLUG == "handmade" else
          "# Handmade lives under the collection name for now (temporary: 302)\n" +
          "".join("{p}handmade {p}{s}/ 302\n{p}handmade/ {p}{s}/ 302\n{p}handmade/* {p}{s}/:splat 302\n".format(p=pre, s=HANDMADE_SLUG)
                  for pre in ("/", "/pt-br/", "/nl/"))))
